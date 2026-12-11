@@ -1,24 +1,17 @@
 class Solution {
 public:
     string resultingString(string s) {
-        stack<char> st;
+        string st;
         for (char c : s) {
             if (!st.empty()) {
-                int diff = abs(st.top() - c);
+                int diff = abs(st.back() - c);
                 if (diff == 1 || diff == 25) {
-                    st.pop();
+                    st.pop_back();
                     continue;
                 }
             }
-            st.push(c);
+            st.push_back(c);
         }
-
-        string ans = "";
-        while (!st.empty()) {
-            ans += st.top();
-            st.pop();
-        }
-        reverse(ans.begin(), ans.end());
-        return ans;
+        return st;
     }
 };
