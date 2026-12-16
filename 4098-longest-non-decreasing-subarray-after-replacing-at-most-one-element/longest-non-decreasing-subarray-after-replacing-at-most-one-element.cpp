@@ -1,43 +1,23 @@
 class Solution {
 public:
     int longestSubarray(vector<int>& nums) {
-        int n=nums.size();
-        if(n==0) return 0;
-
-        int j=0;
-        deque<int>dq;
-        int maxi=1;
-        for(int i=0;i<n;i++){
-            
-            if(i>0&&nums[i-1]>nums[i])
-                dq.push_back(i-1);
-                while(true){
-                    while(!dq.empty()&&dq.front()<j)
-                        dq.pop_front();
-
-                    bool isvalid=false;
-
-                    if(dq.empty()){
-                        isvalid=true;
-                    }
-                    else if((int)dq.size()>=2){
-                        isvalid=false;
-                    }
-                    else{
-                        int drop=dq.front();
-                        bool lskip=(drop==j)||(nums[drop-1]<=nums[drop+1]);
-                         bool rskip=(drop+1==i)||(nums[drop]<=nums[drop+2]);
-                        isvalid=lskip||rskip;
-                        
-                    }
-                    if(isvalid) break;
-                    ++j;
-                }
-                
-            
-           
-           maxi=max(maxi,i-j+1);
+        int n = nums.size();
+        int ans = 1, pre = 0;
+        int l = 0;
+        while (l < n) {
+            int r = l;
+            while (r + 1 < n && nums[r] <= nums[r + 1]) {
+                ++r;
+            }
+            int len = r - l + 1;
+            ans = max(ans, min(n, len + 1));
+            if (l > 0 && (pre == 1 || len == 1 || nums[l - 2] <= nums[l] ||
+                          nums[l - 1] <= nums[l + 1])) {
+                ans = max(ans, pre + len);
+            }
+            pre = len;
+            l = r + 1;
         }
-        return maxi;
+        return ans;
     }
 };
